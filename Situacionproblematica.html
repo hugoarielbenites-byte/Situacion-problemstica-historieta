@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🎮 Historieta Matemática | La gran aventura de los números enteros</title>
+    <style>
+        /* ===== ESTILOS LÚDICOS Y DIVERTIDOS ===== */
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;600;700&family=Bangers&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff9a3c, #d6410c);
+            font-family: 'Quicksand', 'Comic Neue', sans-serif;
+            min-height: 100vh;
+            padding: 25px 20px;
+            position: relative;
+        }
+
+        /* ===== CONTENEDOR PRINCIPAL TIPO CÓMIC ===== */
+        .comic-wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: #fffbe6;
+            border-radius: 70px 70px 50px 50px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3), inset 0 2px 5px rgba(255, 245, 180, 0.9);
+            border: 7px solid #ffdd77;
+            overflow: hidden;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* HEADER ESTILO TIRAS CÓMIC */
+        .comic-header {
+            background: radial-gradient(circle at 20% 30%, #ffb347, #ff7e05);
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 6px dashed #fff0b5;
+            position: relative;
+        }
+
+        .comic-header h1 {
+            font-family: 'Bangers', cursive;
+            font-size: 4rem;
+            letter-spacing: 3px;
+            color: #ffff66;
+            text-shadow: 6px 6px 0 #b33f00;
+            word-break: break-word;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><text x="5" y="15" fill="%23ffdd99" opacity="0.4">★</text></svg>');
+        }
+
+        .comic-header p {
+            background: #2c1c0e;
+            display: inline-block;
+            padding: 10px 35px;
+            border-radius: 60px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #ffea9e;
+            margin-top: 12px;
+            font-family: 'Fredoka One', cursive;
+        }
+
+        /* BOTONES DE NAVEGACIÓN MÁS DIVERTIDOS */
+        .scene-nav {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin: 25px 0 15px;
+            flex-wrap: wrap;
+            padding: 0 15px;
+        }
+
+        .nav-btn {
+            background: #ffd966;
+            border: none;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 10px 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 7px 0 #b16224;
+            color: #3b230f;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 3px 0 #b16224;
+        }
+
+        /* CONTENEDOR DE ESCENAS */
+        .scenes-container {
+            padding: 20px 35px 45px;
+            min-height: 600px;
+        }
+
+        .scene-card {
+            background: #fff3df;
+            border-radius: 65px;
+            margin-bottom: 30px;
+            box-shadow: 18px 18px 0 rgba(0, 0, 0, 0.12);
+            border: 4px solid #ffbc6e;
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            display: none;
+            animation: bounceIn 0.6s ease;
+        }
+
+        .scene-card.active-scene {
+            display: block;
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.92) translateY(20px); }
+            70% { transform: scale(1.02); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .scene-inner {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 28px;
+            gap: 25px;
+        }
+
+        /* ILUSTRACIONES CON ESTILO DIBUJADO A MANO */
+        .illustration {
+            flex: 1.2;
+            min-width: 240px;
+            background: #fff1d6;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border: 4px dotted #f5b457;
+            box-shadow: inset 0 0 0 3px white, 10px 10px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        /* BURBUJAS DE DIÁLOGO MEJORADAS */
+        .dialogue-box {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .bubble {
+            background: #fef9e6;
+            border-radius: 50px 50px 50px 25px;
+            padding: 18px 28px;
+            position: relative;
+            box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.07);
+            border: 2px solid #ffb259;
+            font-size: 1.2rem;
+            line-height: 1.45;
+            font-weight: 600;
+            transition: 0.1s;
+        }
+
+        .bubble::before {
+            content: "🗣️";
+            position: absolute;
+            left: -32px;
+            bottom: 8px;
+            font-size: 1.9rem;
+            filter: drop-shadow(2px 2px 0 rgba(0,0,0,0.2));
+        }
+
+        .robot-bubble {
+            background: #e3f0ff;
+            border-left: 14px solid #2d7faa;
+            border-radius: 50px 50px 25px 50px;
+        }
+
+        .robot-bubble::before {
+            content: "🤖";
+            left: -35px;
+        }
+
+        .scene-title-badge {
+            background: linear-gradient(95deg, #ffaa44, #ff8c1a);
+            display: inline-block;
+            padding: 8px 28px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1.6rem;
+            font-family: 'Fredoka One', cursive;
+            width: fit-content;
+            margin-bottom: 12px;
+            color: white;
+            text-shadow: 2px 2px 0 #aa4f0c;
+            box-shadow: 0 4px 0 #b45a1a;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .chip {
+            background: #f5cd94;
+            border-radius: 50px;
+            padding: 8px 20px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            color: #492a0e;
+            box-shadow: inset 0 1px 3px #ffe0a3, 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* RECORDATORIO EJERCICIOS */
+        .exercise-zone {
+            background: #ffefc0;
+            margin: 0 25px 25px 25px;
+            border-radius: 55px;
+            padding: 18px 20px;
+            text-align: center;
+            border: 3px solid #ffb347;
+            font-weight: bold;
+            font-size: 1.05rem;
+        }
+
+        .badge-ex {
+            background: #f39c12;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 40px;
+            margin: 5px 8px;
+            color: #2c1a09;
+        }
+
+        .footer {
+            background: #f09c3c;
+            text-align: center;
+            padding: 18px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #241707;
+            border-top: 5px solid #ffe2a4;
+        }
+
+        @media (max-width: 760px) {
+            .comic-header h1 { font-size: 2.4rem; }
+            .scene-inner { flex-direction: column; }
+            .bubble::before { display: none; }
+            .nav-btn { font-size: 0.9rem; padding: 6px 14px; }
+        }
+
+        /* ANIMACIONES DE FONDO SIN SUPERPOSICIÓN (ELEMENTOS FLOTANTES ATRÁS) */
+        .floating-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .float-item {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.25;
+            animation: floatAround 18s infinite ease-in-out;
+            user-select: none;
+        }
+
+        @keyframes floatAround {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-35px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .float-1 { top: 12%; left: 3%; animation-duration: 22s; }
+        .float-2 { bottom: 15%; right: 5%; animation-duration: 19s; opacity: 0.3; }
+        .float-3 { top: 40%; left: 85%; animation-duration: 25s; }
+        .float-4 { bottom: 30%; left: 10%; animation-duration: 17s; }
+        .float-5 { top: 70%; left: 45%; animation-duration: 28s; }
+    </style>
+</head>
+<body>
+
+<!-- ELEMENTOS FLOTANTES DE FONDO (NO INTERFIEREN, SOLO DECORACIÓN) -->
+<div class="floating-bg">
+    <div class="float-item float-1">🔢</div>
+    <div class="float-item float-2">📏</div>
+    <div class="float-item float-3">🧮</div>
+    <div class="float-item float-4">⭐</div>
+    <div class="float-item float-5">🤖</div>
+</div>
+
+<div class="comic-wrapper">
+    <div class="comic-header">
+        <h1>🎲 ¡LA GRAN AVENTURA <br>DE LA RECTA NUMÉRICA! 🎲</h1>
+        <p>✨ Ayuda a Calculín y descubre el tesoro matemático ✨</p>
+    </div>
+
+    <div class="scene-nav">
+        <button class="nav-btn" data-scene="0">📜 1 · Mensaje Secreto</button>
+        <button class="nav-btn" data-scene="1">📏 2 · Orden en la recta</button>
+        <button class="nav-btn" data-scene="2">🧮 3 · Módulo y Opuestos</button>
+        <button class="nav-btn" data-scene="3">🏆 4 · El Código Final</button>
+    </div>
+
+    <div class="scenes-container">
+        <!-- ESCENA 1: Mensaje oculto -->
+        <div class="scene-card" data-scene-index="0">
+            <div class="scene-inner">
+                <div class="illustration">
+                    <svg width="240" height="220" viewBox="0 0 260 230" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="20" y="15" width="200" height="160" fill="#FFE6B3" rx="40" stroke="#E5941E" stroke-width="5" stroke-dasharray="6 4"/>
+                        <text x="55" y="65" font-size="20" font-family="'Fredoka One'" fill="#7b3f00">📜 ¡AYUDA!</text>
+                        <text x="45" y="105" font-size="14" fill="#8b4b1a">"Resuelve ejercicios</text>
+                        <text x="45" y="130" font-size="14" fill="#8b4b1a">7,8,9,10,11 y 12"</text>
+                        <circle cx="130" cy="185" r="32" fill="#FFD966" stroke="#CA6F1E" stroke-width="4"/>
+                        <text x="118" y="196" font-size="28">❓🤖</text>
+                    </svg>
+                </div>
+                <div class="dialogue-box">
+                    <div class="scene-title-badge">🎭 ESCENA 1 · ¡El misterio!</div>
+                    <div class="bubble">📖 Lucas encuentra un papel brillante: <strong>“Si quieres el tesoro escondido, ayuda a Calculín a ordenar los números. Resuelve los ejercicios 7, 8, 9, 10, 11 y 12 del apunte”</strong>.</div>
+                    <div class="bubble robot-bubble">🤖 Calculín parpadea: <em>“ERROR: Números desordenados... No sé ubicarme en la recta numérica. ¡Necesito valor absoluto y opuestos!”</em></div>
+                    <div class="chips"><span class="chip">🔍 Desafío 1: Recta numérica</span><span class="chip">📚 Ejercicios 7,8,9</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ESCENA 2: Orden en la recta (ej 7,8,9) -->
+        <div class="scene-card" data-scene-index="1">
+            <div class="scene-inner">
+                <div class="illustration">
+                    <svg width="250" height="200" viewBox="0 0 280 210">
+                        <line x1="25" y1="105" x2="240" y2="105" stroke="#2E7D32" stroke-width="6" stroke-linecap="round"/>
+                        <text x="35" y="90" font-size="15" fill="#B3413A">-5</text>
+                        <text x="70" y="90" fill="#3E2A1F">-2</text>
+                        <text x="110" y="90" fill="#3E2A1F">0</text>
+                        <text x="150" y="90" fill="#3E2A1F">3</text>
+                        <text x="190" y="90" fill="#3E2A1F">6</text>
+                        <circle cx="70" cy="102" r="6" fill="#FF6B4A"/>
+                        <circle cx="110" cy="102" r="6" fill="#FF6B4A"/>
+                        <rect x="45" y="135" width="180" height="48" fill="#FDEDC0" rx="25" stroke="#F4A261" stroke-width="3"/>
+                        <text x="65" y="162" font-size="15" font-weight="bold" fill="#7B3F00">📐 Ejercicios 7, 8 y 9</text>
+                        <text x="85" y="178" font-size="12">Escala · Ubicar el 0 · Intervalos</text>
+                    </svg>
+                </div>
+                <div class="dialogue-box">
+                    <div class="scene-title-badge">📏 ESCENA 2 · Orden en la recta numérica</div>
+                    <div class="bubble">📘 Valentina dice: <strong>“Don Números nos dejó los ejercicios 7, 8 y 9. Elegir escala, ubicar el cero y representar números como -3, 5, 0, -7, 2.”</strong></div>
+                    <div class="bubble robot-bubble">🤖 Calculín: <em>“Si ordeno bien los números y completo los intervalos, sabré mi lugar en la recta. ¡Ayúdame con la recta!”</em></div>
+                    <div class="chips"><span class="chip">🎯 Orden y ubicación en la recta</span><span class="chip">🔢 Números enteros e intervalos</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ESCENA 3: Módulo, opuestos, consecutivos (ej 10,11,12) -->
+        <div class="scene-card" data-scene-index="2">
+            <div class="scene-inner">
+                <div class="illustration">
+                    <svg width="250" height="200" viewBox="0 0 270 200">
+                        <rect x="15" y="18" width="100" height="70" fill="#BEE0FF" rx="20" stroke="#2C7DA0" stroke-width="4"/>
+                        <text x="30" y="45" font-size="13" fill="#003B5C">|−8| = 8</text>
+                        <text x="30" y="70" font-size="13" fill="#003B5C">opuesto 5 → -5</text>
+                        <rect x="140" y="18" width="100" height="70" fill="#FFE0A3" rx="20" stroke="#E67E22" stroke-width="4"/>
+                        <text x="155" y="45" font-size="13" fill="#663d00">consecutivo</text>
+                        <text x="155" y="70" font-size="13" fill="#663d00">de -4 → -3</text>
+                        <text x="45" y="145" font-size="15" font-weight="bold" fill="#C4450C">⭐ Módulo · Opuestos · Consecutivos</text>
+                        <text x="50" y="172" font-size="13">Ejercicios 10, 11 y 12</text>
+                    </svg>
+                </div>
+                <div class="dialogue-box">
+                    <div class="scene-title-badge">🧮 ESCENA 3 · Módulo, opuestos y consecutivos</div>
+                    <div class="bubble robot-bubble">🤖 Calculín: <em>“Necesito valor absoluto, números opuestos y consecutivos. Si fallo, perderé la memoria. ¿Resolvemos ejercicios 10, 11 y 12?”</em></div>
+                    <div class="bubble">📙 Lucas hojea: <strong>“Calcular módulos, escribir opuestos, encontrar números con módulo 11, módulo menor que 4, consecutivos con -5.”</strong></div>
+                    <div class="bubble">✨ Valentina: <em>“También hay que marcar verdadero o falso sobre opuestos. ¡A resolver!”</em></div>
+                    <div class="chips"><span class="chip">⚡ |a| · opuesto(a) · consecutivo(n)</span><span class="chip">✅ Ejercicios 10,11,12 del apunte</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ESCENA 4: Combinación secreta y tesoro -->
+        <div class="scene-card" data-scene-index="3">
+            <div class="scene-inner">
+                <div class="illustration">
+                    <svg width="250" height="210" viewBox="0 0 270 220">
+                        <polygon points="135,20 175,70 235,85 195,125 205,180 135,155 65,180 75,125 35,85 95,70" fill="#F4C542" stroke="#C97E2A" stroke-width="4"/>
+                        <text x="115" y="105" font-size="28" fill="#63380C">🏆</text>
+                        <text x="120" y="135" font-size="15" fill="#4A2A00">TESORO</text>
+                        <rect x="75" y="155" width="120" height="38" fill="#FFF1C1" rx="25" stroke="#E6952E"/>
+                        <text x="85" y="179" font-size="14" font-weight="bold">🔑 Código: 8 + 1 + (-2) = 7</text>
+                    </svg>
+                </div>
+                <div class="dialogue-box">
+                    <div class="scene-title-badge">🔓 ESCENA 4 · El código legendario</div>
+                    <div class="bubble robot-bubble">✨ Calculín se ilumina: <strong>“¡Correcto! La combinación secreta es: suma del módulo del opuesto de -8, el consecutivo de 0, y un número negativo con módulo menor que 4.”</strong></div>
+                    <div class="bubble">🧠 Lucas y Valentina calculan: <em>|opuesto de -8| = 8, consecutivo de 0 = 1, número con |x|&lt;4 y negativo = -2 ➡️ 8+1+(-2) = 7</em></div>
+                    <div class="bubble">📦 ¡Abren el cofre! Encuentran una calculadora mágica y una nota: <strong>“El orden y el valor absoluto guían al tesoro del saber.”</strong></div>
+                    <div class="chips"><span class="chip">🎉 ¡Misión Cumplida!</span><span class="chip">📚 Ejercicios 7 al 12 resueltos</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ZONA DE EJERCICIOS REFERENCIA -->
+    <div class="exercise-zone">
+        📖 <strong>¡ABRE TU LIBRO!</strong> Para ayudar a Calculín debes resolver:<br>
+        <span class="badge-ex">🎯 Ejercicios 7, 8 y 9</span> → Recta numérica, orden, escala e intervalos.<br>
+        <span class="badge-ex">🧩 Ejercicios 10, 11 y 12</span> → Módulo, números opuestos y consecutivos.<br>
+        ⭐ ¡Resuelve y acompaña a Lucas, Valentina y Calculín hacia el tesoro!
+    </div>
+
+    <div class="footer">
+        🧸 "Los números enteros cobran vida… ordénalos en la recta, encuentra opuestos y el valor absoluto te dará la clave" 🧸<br>
+        🤖 Personajes: Lucas · Valentina · Don Números · Robot Calculín
+    </div>
+</div>
+
+<script>
+    // Control de escenas interactivo
+    const scenes = document.querySelectorAll('.scene-card');
+    const navBtns = document.querySelectorAll('.nav-btn');
+
+    function activateScene(index) {
+        scenes.forEach((scene, i) => {
+            if (i === index) {
+                scene.classList.add('active-scene');
+            } else {
+                scene.classList.remove('active-scene');
+            }
+        });
+    }
+
+    navBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const idx = parseInt(btn.getAttribute('data-scene'), 10);
+            if (!isNaN(idx)) activateScene(idx);
+        });
+    });
+
+    // Iniciar con la primera escena
+    if (scenes.length) activateScene(0);
+</script>
+</body>
+</html>
